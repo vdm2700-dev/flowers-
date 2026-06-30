@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowersGuys — цветы, которые скажут то, что вы не успели</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFF8F3;
+    --bg-blush: #FBEAE3;
+    --bg-leaf: #EAF1E4;
+    --burgundy: #7A2433;
+    --burgundy-deep: #5E1B27;
+    --coral: #E2563B;
+    --pink: #EFA1B7;
+    --green: #4E7A52;
+    --green-deep: #3A5C3E;
+    --text: #36211F;
+    --text-soft: #6E5450;
+    --cream-card: #FFFDFB;
+    --shadow: rgba(122, 36, 51, 0.12);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg{ display:block; max-width:100%; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  h1, h2, h3{
+    font-family: var(--font-display);
+    color: var(--burgundy-deep);
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger > *{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal-stagger.is-visible > *{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger.is-visible > *:nth-child(1){ transition-delay: 0.05s; }
+  .reveal-stagger.is-visible > *:nth-child(2){ transition-delay: 0.15s; }
+  .reveal-stagger.is-visible > *:nth-child(3){ transition-delay: 0.25s; }
+  .reveal-stagger.is-visible > *:nth-child(4){ transition-delay: 0.35s; }
+  .reveal-stagger.is-visible > *:nth-child(5){ transition-delay: 0.45s; }
+  .reveal-stagger.is-visible > *:nth-child(6){ transition-delay: 0.55s; }
+
+  /* ---------- CTA button ---------- */
+  .cta-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--coral), var(--burgundy));
+    padding: 17px 34px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cta-btn:hover, .cta-btn:focus-visible{
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 32px var(--shadow);
+    filter: brightness(1.04);
+  }
+  .cta-btn:active{ transform: translateY(-1px) scale(0.99); }
+  .cta-btn:focus-visible{ outline: 3px solid var(--pink); outline-offset: 3px; }
+  .cta-btn svg{ width: 18px; height: 18px; flex-shrink: 0; }
+
+  .cta-row{
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 248, 243, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(122,36,51,0.06);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 16px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .logo{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--burgundy-deep);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo svg{ width: 26px; height: 26px; }
+  .header-inner .cta-btn{
+    padding: 11px 20px;
+    font-size: 14px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 56px 0 64px;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 0%, var(--bg-blush) 0%, transparent 60%),
+      var(--bg);
+    position: relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+    background: var(--bg-blush);
+    padding: 7px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+  .eyebrow svg{ width:14px; height:14px; }
+  .hero h1{
+    font-size: clamp(34px, 6.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  .hero h1 .accent{ color: var(--coral); }
+  .hero p.subhead{
+    font-size: 18px;
+    color: var(--text-soft);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero .cta-row{ justify-content: flex-start; }
+  .hero-art{
+    position: relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-art svg{
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+  }
+  .bloom{
+    transform-origin: center bottom;
+    animation: sway 6s ease-in-out infinite;
+  }
+  .bloom-2{ animation-delay: -1.5s; animation-duration: 7s; }
+  .bloom-3{ animation-delay: -3s; animation-duration: 5.5s; }
+  @keyframes sway{
+    0%, 100%{ transform: rotate(-1.2deg); }
+    50%{ transform: rotate(1.2deg); }
+  }
+
+  @media (min-width: 860px){
+    .hero{ padding: 88px 0 96px; }
+    .hero-grid{ grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+    .hero-art svg{ max-width: 480px; }
+  }
+
+  /* ---------- Divider sprig ---------- */
+  .divider{
+    display:flex;
+    justify-content:center;
+    padding: 8px 0;
+  }
+  .divider svg{ width: 64px; height: 28px; opacity: 0.55; }
+
+  /* ---------- Section base ---------- */
+  section{ padding: 64px 0; }
+  .section-tight{ padding: 48px 0; }
+  .section-blush{ background: var(--bg-blush); }
+  .section-leaf{ background: var(--bg-leaf); }
+
+  .section-head{
+    text-align:center;
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  .section-head h2{
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .section-head p{
+    color: var(--text-soft);
+    font-size: 16px;
+  }
+
+  /* ---------- About ---------- */
+  .about{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items:center;
+  }
+  .about-art svg{ width: 100%; max-width: 320px; margin: 0 auto; }
+  .about-text h2{
+    font-size: clamp(26px, 4.5vw, 34px);
+    margin-bottom: 16px;
+  }
+  .about-text p{
+    color: var(--text-soft);
+    font-size: 16.5px;
+    margin-bottom: 14px;
+    max-width: 540px;
+  }
+  .about-text p strong{ color: var(--text); font-weight: 600; }
+  @media (min-width: 860px){
+    .about{ grid-template-columns: 0.85fr 1.15fr; gap: 56px; }
+  }
+
+  /* ---------- Cards ---------- */
+  .cards-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px){
+    .cards-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1000px){
+    .cards-grid{ grid-template-columns: repeat(4, 1fr); }
+  }
+  .card{
+    background: var(--cream-card);
+    border-radius: var(--radius-md);
+    padding: 28px 24px;
+    box-shadow: 0 6px 20px rgba(122,36,51,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--card-accent, var(--coral));
+  }
+  .card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(122,36,51,0.14);
+  }
+  .card-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--card-accent-soft, var(--bg-blush));
+    margin-bottom: 16px;
+  }
+  .card-icon svg{ width: 22px; height: 22px; }
+  .card h3{
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card p{
+    font-size: 14.5px;
+    color: var(--text-soft);
+  }
+  .card.c1{ --card-accent: var(--coral); --card-accent-soft: #FCE4DD; }
+  .card.c2{ --card-accent: var(--pink); --card-accent-soft: #FBE6ED; }
+  .card.c3{ --card-accent: var(--burgundy); --card-accent-soft: #F3DEE2; }
+  .card.c4{ --card-accent: var(--green); --card-accent-soft: var(--bg-leaf); }
+
+  /* ---------- Steps (genuinely sequential) ---------- */
+  .steps{
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .step{
+    display:flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(122,36,51,0.08);
+  }
+  .step:last-child{ border-bottom: none; }
+  .step-num{
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral), var(--burgundy));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .step-body h3{
+    font-size: 16.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .step-body p{
+    color: var(--text-soft);
+    font-size: 14.5px;
+  }
+
+  /* ---------- Delivery ---------- */
+  .delivery{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .delivery svg{ width: 64px; height: 64px; margin: 0 auto 20px; }
+  .delivery p{
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3.2vw, 26px);
+    font-weight: 700;
+    color: var(--burgundy-deep);
+    line-height: 1.4;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .final{
+    background: linear-gradient(160deg, var(--burgundy-deep), var(--burgundy) 60%, var(--coral) 130%);
+    color: #fff;
+    text-align:center;
+    border-radius: var(--radius-lg);
+    margin: 0 24px;
+    padding: 64px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .final::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(circle at 20% 110%, rgba(255,255,255,0.12), transparent 55%);
+  }
+  .final h2{
+    color: #fff;
+    font-size: clamp(28px, 5.5vw, 42px);
+    font-weight: 800;
+    margin-bottom: 14px;
+    max-width: 560px;
+    margin-left:auto;
+    margin-right:auto;
+    position: relative;
+  }
+  .final p{
+    color: rgba(255,255,255,0.85);
+    font-size: 16px;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .final .cta-btn{
+    background: #fff;
+    color: var(--burgundy-deep);
+    position: relative;
+  }
+  .final .cta-btn:hover{ filter: none; background: #fff8f3; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 36px 24px 44px;
+    text-align:center;
+  }
+  footer .logo{ justify-content:center; margin-bottom: 8px; }
+  footer p{
+    color: var(--text-soft);
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.4-7 10-7 10Z" fill="#7A2433"/></svg>
+      FlowersGuys
+    </div>
+    <a class="cta-btn" href="https://t.me/flowersguys" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-13.9c.3-1.2-.4-1.7-1.4-1.3ZM8.2 13.4l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.8-4.5Z"/></svg>
+      Заказать букет
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.4-7 10-7 10Z" fill="#7A2433"/></svg>
+        Доставка по Москве
+      </span>
+      <h1 class="reveal">Скажите это <span class="accent">цветами</span></h1>
+      <p class="subhead reveal">Свежие букеты ручной сборки. Выбрать и заказать — пара минут в Telegram, без лишних шагов.</p>
+      <div class="cta-row reveal">
+        <a class="cta-btn" href="https://t.me/flowersguys" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-13.9c.3-1.2-.4-1.7-1.4-1.3ZM8.2 13.4l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.8-4.5Z"/></svg>
+          Заказать букет
+        </a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <svg viewBox="0 0 420 440" fill="none">
+        <ellipse cx="210" cy="410" rx="120" ry="14" fill="#7A2433" opacity="0.08"/>
+        <path d="M180 250 L160 400" stroke="#4E7A52" stroke-width="6" stroke-linecap="round"/>
+        <path d="M210 240 L210 410" stroke="#4E7A52" stroke-width="7" stroke-linecap="round"/>
+        <path d="M240 250 L262 400" stroke="#3A5C3E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M195 320 Q170 310 160 290" stroke="#4E7A52" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M225 330 Q255 320 268 300" stroke="#3A5C3E" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+        <g class="bloom">
+          <circle cx="170" cy="190" r="44" fill="#EFA1B7"/>
+          <circle cx="150" cy="175" r="26" fill="#F4BACB"/>
+          <circle cx="190" cy="170" r="24" fill="#F4BACB"/>
+          <circle cx="170" cy="155" r="22" fill="#FBDDE7"/>
+        </g>
+
+        <g class="bloom bloom-2">
+          <circle cx="245" cy="210" r="50" fill="#E2563B"/>
+          <circle cx="222" cy="190" r="28" fill="#EB7A57"/>
+          <circle cx="268" cy="188" r="26" fill="#EB7A57"/>
+          <circle cx="245" cy="170" r="24" fill="#F2986F"/>
+        </g>
+
+        <g class="bloom bloom-3">
+          <circle cx="208" cy="140" r="40" fill="#7A2433"/>
+          <circle cx="190" cy="124" r="22" fill="#984056"/>
+          <circle cx="226" cy="122" r="22" fill="#984056"/>
+          <circle cx="208" cy="106" r="20" fill="#B25E70"/>
+        </g>
+
+        <circle cx="150" cy="240" r="7" fill="#F4BACB"/>
+        <circle cx="278" cy="250" r="6" fill="#EB7A57"/>
+        <circle cx="200" cy="100" r="5" fill="#984056"/>
+
+        <path d="M90 410c40-14 200-14 240 0" stroke="#7A2433" stroke-width="3" opacity="0.18" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 64 28" fill="none"><path d="M2 14c10-10 20-10 30 0s20 10 30 0" stroke="#4E7A52" stroke-width="2" fill="none"/><circle cx="32" cy="14" r="3" fill="#E2563B"/></svg>
+</div>
+
+<section class="section-tight">
+  <div class="wrap about">
+    <div class="about-art reveal">
+      <svg viewBox="0 0 280 280" fill="none">
+        <circle cx="140" cy="140" r="130" fill="#FBEAE3"/>
+        <path d="M140 200 L130 250" stroke="#4E7A52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M140 195 L140 255" stroke="#3A5C3E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M140 200 L150 250" stroke="#4E7A52" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="125" cy="150" r="32" fill="#E2563B"/>
+        <circle cx="155" cy="150" r="32" fill="#EFA1B7"/>
+        <circle cx="140" cy="120" r="30" fill="#7A2433"/>
+      </svg>
+    </div>
+    <div class="about-text reveal">
+      <h2>Рады видеть вас в FlowersGuys!</h2>
+      <p>Привет!</p>
+      <p>Мы верим, что цветы — это не просто подарок по поводу, а самый простой способ сказать <strong>«Я думаю о тебе»</strong>, поднять настроение или превратить обычный день в особенный.</p>
+      <p>Именно поэтому мы создали удобное пространство в Telegram, где выбрать и заказать букет можно всего за несколько минут.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 64 28" fill="none"><path d="M2 14c10-10 20-10 30 0s20 10 30 0" stroke="#4E7A52" stroke-width="2" fill="none"/><circle cx="32" cy="14" r="3" fill="#E2563B"/></svg>
+</div>
+
+<section class="section-blush">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Что вас ждёт</h2>
+      <p>То, ради чего стоит подписаться на наш Telegram</p>
+    </div>
+    <div class="cards-grid reveal-stagger">
+      <div class="card c1">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.4-7 10-7 10Z" fill="#E2563B"/></svg></div>
+        <h3>Свежие поставки</h3>
+        <p>Будьте первыми, кто увидит самые красивые букеты недели, редкие сорта и новые композиции.</p>
+      </div>
+      <div class="card c2">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7h-3.2a3 3 0 0 0-5.8-2 3 3 0 0 0-5.8 2H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1ZM12 7c-.5 0-1-.4-1-1.2 0-1 .7-1.8 1-1.8s1 .8 1 1.8c0 .8-.5 1.2-1 1.2Z" fill="#EFA1B7"/><path d="M3 12v8a1 1 0 0 0 1 1h7v-9H3ZM13 12v9h7a1 1 0 0 0 1-1v-8h-8Z" fill="#EFA1B7"/></svg></div>
+        <h3>Идеи для подарков</h3>
+        <p>Подберём букет под любой повод, настроение и бюджет.</p>
+      </div>
+      <div class="card c3">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.6H21l-5.4 4 2 6.6L12 15l-5.6 4.2 2-6.6L3 8.6h6.8L12 2Z" fill="#7A2433"/></svg></div>
+        <h3>Специальные предложения</h3>
+        <p>Подписчики Telegram первыми узнают о новых поступлениях, акциях и специальных предложениях.</p>
+      </div>
+      <div class="card c4">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 2 7 5 7 10a7 7 0 0 1-14 0c0-5 3-8 7-10Z" fill="#4E7A52"/></svg></div>
+        <h3>Полезные советы</h3>
+        <p>Рассказываем, как правильно ухаживать за цветами, чтобы они как можно дольше сохраняли свою красоту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 64 28" fill="none"><path d="M2 14c10-10 20-10 30 0s20 10 30 0" stroke="#4E7A52" stroke-width="2" fill="none"/><circle cx="32" cy="14" r="3" fill="#E2563B"/></svg>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Как оформить заказ</h2>
+      <p>Шесть простых шагов от идеи до доставки</p>
+    </div>
+    <div class="steps reveal-stagger">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><h3>Нажмите кнопку «Заказать букет»</h3></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><h3>Откроется Telegram</h3></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><h3>Напишите менеджеру @flowrsVo</h3></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body"><h3>Расскажите повод, бюджет или отправьте фото понравившегося букета</h3></div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body"><h3>Мы быстро подтвердим заказ</h3></div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body"><h3>Бережно доставим цветы по Москве</h3></div>
+      </div>
+    </div>
+    <div class="cta-row reveal" style="margin-top: 36px;">
+      <a class="cta-btn" href="https://t.me/flowersguys" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-13.9c.3-1.2-.4-1.7-1.4-1.3ZM8.2 13.4l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.8-4.5Z"/></svg>
+        Заказать букет
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 64 28" fill="none"><path d="M2 14c10-10 20-10 30 0s20 10 30 0" stroke="#4E7A52" stroke-width="2" fill="none"/><circle cx="32" cy="14" r="3" fill="#E2563B"/></svg>
+</div>
+
+<section class="section-leaf section-tight">
+  <div class="wrap delivery reveal">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 13l3-7h9l3 7M3 13h16M3 13v5a1 1 0 0 0 1 1h1m13-6v5a1 1 0 0 1-1 1h-1m-10 0a2 2 0 1 0 4 0m4 0a2 2 0 1 0 4 0" stroke="#4E7A52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>Бережно и вовремя доставим букет в любую точку Москвы.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Подарите человеку улыбку уже сегодня.</h2>
+      <p>Несколько минут в Telegram — и тёплый сюрприз готов</p>
+      <div class="cta-row">
+        <a class="cta-btn" href="https://t.me/flowersguys" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-13.9c.3-1.2-.4-1.7-1.4-1.3ZM8.2 13.4l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.8-4.5Z"/></svg>
+          Заказать букет
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.4-7 10-7 10Z" fill="#7A2433"/></svg>
+    FlowersGuys
+  </div>
+  <p>Москва · Доставка цветов через Telegram</p>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
